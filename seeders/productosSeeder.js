@@ -1,4 +1,5 @@
-import Producto from "../models/producto.js";
+import Producto from "../db/models/producto.js";
+import sequelize from "../db/conexión.js";
 
 const productos = [
     {
@@ -61,12 +62,26 @@ const productos = [
 
 const cargarProductos = async () => {
     try {
+
+        await sequelize.authenticate();
+    console.log("Conexión a MySQL exitosa");
+    
+    
+    await Producto.sync();
+
+    console.log("Tabla productos creada");
+
+
         await Producto.bulkCreate(productos);
+        
 
         console.log("Productos cargados correctamente");
     } catch (error) {
         console.error("Error al cargar productos:", error);
     }
+    finally {
+    await sequelize.close();
+  }
 };
 
 cargarProductos();

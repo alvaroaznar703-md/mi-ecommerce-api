@@ -1,4 +1,4 @@
-import sequelize from "../db/conexion.js";
+import sequelize from "../conexión.js";
 import { DataTypes } from "sequelize";
 
 const Categoria = sequelize.define(
