@@ -1,6 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import { sequelize } from "./db/conexión.js";
+import productoRoutes from "./routes/productoRoutes.js";
+import categoriaRoutes from "./routes/categoriaRoutes.js;"
 
 
 const app = express();
@@ -9,6 +11,8 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 
+app.use("/api/productos", productoRoutes);
+app.use("/api/categorias", categoriaRoutes);
 
 
 async function iniciar() {
