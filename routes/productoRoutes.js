@@ -6,6 +6,7 @@ import {
     putProducto,
     deleteProducto
 } from "../controllers/productoController.js";
+import { validarProductos } from "../middlewares/validarProductos.js";
 
 const router = Router();
 
@@ -13,9 +14,9 @@ router.get("/", getProductos);
 
 router.get("/:id", getProductoPorId);
 
-router.post("/", postProducto);
+router.post("/",validarProductos, postProducto);
 
-router.put("/:id", putProducto);
+router.put("/:id",validarProductos, putProducto);
 
 router.delete("/:id", deleteProducto);
 
