@@ -1,8 +1,8 @@
 import "dotenv/config";
 import express from "express";
-import { sequelize } from "./db/conexión.js";
+import sequelize from "./db/conexión.js";
 import productoRoutes from "./routes/productoRoutes.js";
-import categoriaRoutes from "./routes/categoriaRoutes.js;"
+import categoriaRoutes from "./routes/categoriaRoutes.js";
 
 
 const app = express();
@@ -24,7 +24,7 @@ async function iniciar() {
     console.log("Tablas sincronizadas");
 
     app.listen(PORT, () => {
-      console.log("servidor corriendo en http://localhost:${PORT}");
+      console.log(`servidor corriendo en http://localhost:${PORT}`);
     });
   } catch (error) {
     console.error("Error al iniciar:", error.message);

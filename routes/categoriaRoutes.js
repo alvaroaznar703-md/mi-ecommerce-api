@@ -6,7 +6,7 @@ import {
     putCategoria,
     deleteCategoria
 } from "../controllers/categoriaController.js";
-import { validarCategorias } from "../middleware/validarCategorias.js";
+import { validarCategoria } from "../middleware/validarCategorias.js";
 
 const router = Router();
 
@@ -14,9 +14,9 @@ router.get("/", getCategorias);
 
 router.get("/:id", getCategoriaPorId);
 
-router.post("/", validarCategorias, postCategoria);
+router.post("/", validarCategoria, postCategoria);
 
-router.put("/:id", validarCategorias, putCategoria);
+router.put("/:id", validarCategoria, putCategoria);
 
 router.delete("/:id", deleteCategoria);
 
