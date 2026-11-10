@@ -3,10 +3,16 @@ import express from "express";
 import sequelize from "./db/conexión.js";
 import productoRoutes from "./routes/productoRoutes.js";
 import categoriaRoutes from "./routes/categoriaRoutes.js";
+import cors from "cors";
 
 
 const app = express();
+
 const PORT = process.env.PORT || 3000;
+
+app.use(cors({
+  origin: "http://localhost:5173"
+}));
 
 app.use(express.json());
 
