@@ -4,7 +4,7 @@ import sequelize from "./db/conexión.js";
 import productoRoutes from "./routes/productoRoutes.js";
 import categoriaRoutes from "./routes/categoriaRoutes.js";
 import cors from "cors";
-
+import path from "path";
 
 const app = express();
 
@@ -17,9 +17,13 @@ app.use(cors({
 app.use(express.json());
 
 
+app.use(
+  "/imagenes",
+  express.static(path.join(process.cwd(), "public", "imagenes"))
+);
+
 app.use("/api/productos", productoRoutes);
 app.use("/api/categorias", categoriaRoutes);
-
 
 async function iniciar() {
   try {
