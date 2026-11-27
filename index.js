@@ -33,9 +33,9 @@ async function iniciar() {
     await sequelize.sync({ force: false });
     console.log("Tablas sincronizadas");
 
-    app.listen(PORT, () => {
-      console.log(`servidor corriendo en http://localhost:${PORT}`);
-    });
+    app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Servidor corriendo en el puerto ${PORT}`);
+});
   } catch (error) {
     console.error("Error al iniciar:", error.message);
     process.exit(1);
