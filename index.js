@@ -10,11 +10,22 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
+const dominiosPermitidos = [
+  "http://localhost:5173",
+  "https://ecommerce-alva-frontend.vercel.app"
+];
+
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://ecommerce-alva-frontend.vercel.app"
-  ]
+  origin: (origin, callback) => {
+    const esDominioVercel =
+      origin && /^https:\/\/ecommerce-alva-frontend-[a-z0-9-]+-alvaroaznar703-mds-projects\.vercel\.app$/.test(origin);
+
+    if (!origin || dominiosPermitidos.includes(origin) || esDominioVercel) {
+      callback(null, true);
+    } else {
+      callback(new Error("Origen no permitido por CORS"));
+    }
+  }
 }));
 
 app.use(express.json());
