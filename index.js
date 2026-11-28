@@ -12,6 +12,7 @@ const PORT = process.env.PORT || 3000;
 
 const dominiosPermitidos = [
   "http://localhost:5173",
+  "http://localhost:5174",
   "https://ecommerce-alva-frontend.vercel.app"
 ];
 
@@ -47,9 +48,9 @@ async function iniciar() {
     await sequelize.sync({ force: false });
     console.log("Tablas sincronizadas");
 
-    app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Servidor corriendo en el puerto ${PORT}`);
-});
+ app.listen(PORT, () => {
+      console.log(`Servidor corriendo en el puerto ${PORT}`);
+    });
   } catch (error) {
     console.error("Error al iniciar:", error.message);
     process.exit(1);
